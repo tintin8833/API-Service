@@ -1,0 +1,119 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <h2 style="font-family:'Syne',sans-serif;">{{ category_name }}</h2>
+
+        <form method="get" class="d-flex align-items-center">
+            <label for="sort" class="me-2 mb-0" style="font-family:'Poppins',sans-serif;">Sort by:</label>
+            <select name="sort" id="sort" class="form-select form-select-sm" style="width: 160px;" onchange="this.form.submit()">
+                <option value="">Default</option>
+                <option value="name_asc" {% if sort == 'name_asc' %}selected{% endif %}>Name A-Z</option>
+                <option value="name_desc" {% if sort == 'name_desc' %}selected{% endif %}>Name Z-A</option>
+                <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Price Low-High</option>
+                <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Price High-Low</option>
+            </select>
+        </form>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        {% for product in products %}
+        <div class="col-md-4 col-sm-6">
+            <div class="card border-0 text-center product-card">
+                <a href="{% url 'product_detail' product.id %}" class="text-decoration-none text-dark">
+                    <div class="ratio ratio-1x1 border border-dark">
+                        <img src="{{ product.image.url }}" class="img-fluid" style="object-fit: cover;" alt="{{ product.name }}">
+                    </div>
+                </a>
+                <a href="{% url 'product_detail' product.id %}" class="text-decoration-none text-dark">
+                    <h5 class="mt-2 mb-1" style="font-family:'Syne',sans-serif;">{{ product.name }}</h5>
+                </a>
+                <p class="mb-2" style="font-family:'Poppins',sans-serif;">₱{{ product.price }}</p>
+
+                <!-- View Details button -->
+                <a href="{% url 'product_detail' product.id %}" class="btn add-cart-btn text-decoration-none">
+                    View Details
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No products found.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ✅ Footer -->
+<footer class="bg-dark text-white pt-5 pb-3" style="width: 100%; margin: 0;">
+    <div class="row align-items-start mx-0"> <!-- remove container, use mx-0 to remove side margins -->
+
+        <!-- Footer Logo (Left) -->
+        <div class="col-md-3 mb-3 px-5">
+            <a href="{% url 'home' %}">
+                <img src="/media/products/Haera_white.png" alt="HAERA Logo" style="height:140px;">
+            </a>
+        </div>
+
+        <!-- Section 1: Get to Know Us -->
+        <div class="col-md-3 mb-3 px-5">
+            <h6 class="fw-bold">GET TO KNOW US</h6>
+            <ul class="list-unstyled">
+                <li><a href="#" class="text-white text-decoration-none">About Haera</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Gallery</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Blog</a></li>
+            </ul>
+        </div>
+
+        <!-- Section 2: Categories -->
+        <div class="col-md-3 mb-3 px-5">
+            <h6 class="fw-bold">CATEGORIES</h6>
+            <ul class="list-unstyled">
+                <li><a href="#" class="text-white text-decoration-none">Earrings</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Bracelets</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Rings</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Necklaces</a></li>
+            </ul>
+        </div>
+
+        <!-- Section 3: Let Us Help You -->
+        <div class="col-md-3 mb-3 px-5">
+            <h6 class="fw-bold">LET US HELP YOU</h6>
+            <ul class="list-unstyled">
+                <li><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Terms of Service</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Feedback</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="text-start mt-4 px-5" style="font-size:14px;">
+        &copy; {{ now|date:"Y" }} HAERA. All rights reserved.
+    </div>
+</footer>
+
+
+<style>
+.product-card { border-radius: 0 !important; cursor: pointer; }
+.product-card:hover { transform: none; box-shadow: none; }
+.ratio { border-radius: 0 !important; border-width: 2px; }
+.add-cart-btn {
+    display: block; width: 100%; font-family: 'Syne', sans-serif;
+    border: 1px solid #222529; border-radius: 0 !important;
+    margin: 0; padding: 8px 0; transition: all 0.2s ease;
+    text-align: center; cursor: pointer;
+    background-color: transparent;
+    color: #222529;
+    text-decoration: none;
+}
+.add-cart-btn:hover { background-color: #222529; color: white; border-color: #222529; text-decoration: none; }
+
+/* Remove radius from sort dropdown */
+form select.form-select {
+    border-radius: 0 !important;
+}
+
+</style>
+
+{% endblock %}

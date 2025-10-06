@@ -1,0 +1,242 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+
+<div class="container my-5">
+  <div class="row align-items-center">
+
+    <!-- Product Images -->
+    <div class="col-md-6 d-flex justify-content-center">
+      <div class="d-flex gap-3"
+           style="overflow-x: scroll; white-space: nowrap; padding-bottom: 5px; -ms-overflow-style: scrollbar; scrollbar-width: auto;">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" class="img-fluid main-product-image"
+               alt="{{ product.name }}"
+               style="border:1px solid #000; max-height: 500px; object-fit: contain; display: inline-block;">
+        {% endif %}
+
+        {% if product.image2 %}
+          <img src="{{ product.image2.url }}" class="img-fluid"
+               alt="{{ product.name }} - second photo"
+               style="border:1px solid #000; max-height: 500px; object-fit: contain; display: inline-block;">
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="col-md-6 d-flex align-items-center">
+      <div style="width: 100%; max-width: 400px;">
+        <!-- Name -->
+        <h2 class="mb-2" style="font-family: 'Syne', sans-serif; text-align: left;">{{ product.name }}</h2>
+
+        <!-- Rating -->
+        <div class="d-flex align-items-center mb-2">
+          <span style="color: #222529; font-size: 1.1rem;">★ ★ ★ ★ ☆</span>
+          <span class="ms-2 text-muted" style="font-size: 0.9rem;">(2)</span>
+        </div>
+
+        <!-- Price -->
+        <p class="mb-3" style="font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 500; text-align: left; padding-bottom:5px;">
+          ₱{{ product.price }}
+        </p>
+
+        <!-- Quantity + Add to Cart -->
+        <form method="POST" class="add-to-cart-form d-flex flex-column mb-3" style="margin:0;">
+          {% csrf_token %}
+
+         <!-- Size Selection -->
+{% if product.category == "Bracelets" %}
+<div class="mb-3">
+    <label for="productSize" class="form-label">Select Size:</label>
+    <select name="size" id="productSize" class="form-select" required
+            style="border:1px solid #000; border-radius:0; height:48px; font-family:'Poppins',sans-serif; padding:0 10px;">
+        <option value="small">Small (15–16.5 cm)</option>
+        <option value="medium">Medium (17.5 cm)</option>
+        <option value="large">Large (19–20 cm)</option>
+    </select>
+</div>
+
+{% elif product.category == "Rings" %}
+<div class="mb-3">
+    <label for="productSize" class="form-label">Select Ring Size:</label>
+    <select name="size" id="productSize" class="form-select" required
+            style="border:1px solid #000; border-radius:0; height:48px; font-family:'Poppins',sans-serif; padding:0 10px;">
+        {% for s in ring_sizes %}
+        <option value="{{ s }}">Size {{ s }}</option>
+        {% endfor %}
+    </select>
+</div>
+
+{% elif product.category == "Necklaces" %}
+<div class="mb-3">
+    <label for="productSize" class="form-label">Select Necklace Length:</label>
+    <select name="size" id="productSize" class="form-select" required
+            style="border:1px solid #000; border-radius:0; height:48px; font-family:'Poppins',sans-serif; padding:0 10px;">
+        <option value="choker">Choker (14–16 in)</option>
+        <option value="princess">Princess (17–19 in)</option>
+        <option value="matinee">Matinee (20–24 in)</option>
+        <option value="opera">Opera (28–36 in)</option>
+        <option value="rope">Rope (36+ in)</option>
+    </select>
+</div>
+
+{% elif product.category == "Earrings" %}
+<div class="mb-3">
+    <label for="productSize" class="form-label">Select Earring Type:</label>
+    <select name="size" id="productSize" class="form-select" required
+            style="border:1px solid #000; border-radius:0; height:48px; font-family:'Poppins',sans-serif; padding:0 10px;">
+        <option value="stud">Stud (3–6 mm)</option>
+        <option value="medium">Medium (6–10 mm)</option>
+        <option value="large">Large (10+ mm)</option>
+        <option value="hoop_small">Hoop Small (10–20 mm)</option>
+        <option value="hoop_medium">Hoop Medium (25–40 mm)</option>
+        <option value="hoop_large">Hoop Large (50–70 mm)</option>
+    </select>
+</div>
+{% endif %}
+
+<!-- Optional: Focus effect -->
+<style>
+#productSize:focus {
+    outline: none;
+    border-color: #222529;
+    box-shadow: 0 0 0 1px #222529;
+}
+</style>
+
+
+          <input type="number" name="quantity" value="1" min="1"
+                 class="form-control mb-3"
+                 style="width: 80px; height: 48px; border: 1px solid #000; border-radius: 0; text-align: center; font-family: 'Poppins', sans-serif;">
+          <input type="hidden" name="productId" value="{{ product.id }}">
+
+          <button type="submit"
+                  class="btn btn-dark"
+                  style="height: 48px; min-width: 180px; font-family: 'Syne', sans-serif; border-radius: 0;">
+            Add to Cart
+          </button>
+        </form>
+
+        <!-- Description -->
+        <p style="font-family: 'Syne', sans-serif; font-size: 0.9rem; text-align: left; color: #444; margin-top:10px;">
+          {{ product.description }}
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Scrollbar styling -->
+<style>
+  .d-flex::-webkit-scrollbar {
+    height: 8px;
+  }
+  .d-flex::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  .d-flex::-webkit-scrollbar-thumb {
+    background: #888;
+  }
+  .d-flex::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+</style>
+
+<!-- Toast Container -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 1055">
+  <div id="cartToast" class="toast align-items-start text-bg-light border shadow" role="alert" aria-live="assertive" aria-atomic="true">
+    
+    <div class="d-flex flex-column position-relative" style="padding: 10px;">
+      
+      <!-- Close Button top-right -->
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-1" data-bs-dismiss="toast" aria-label="Close"></button>
+      
+      <div class="d-flex align-items-center gap-2">
+        <!-- Product Image -->
+        <img id="toastProductImage" src="" alt="Product" style="width:50px; height:50px; object-fit:cover;">
+        <!-- Product Name + Text -->
+        <div class="toast-body p-0">
+          <strong id="toastProductName">Product Name</strong> added to cart.
+        </div>
+      </div>
+      
+      <!-- Buttons -->
+      <div class="mt-2 d-flex gap-2">
+        <a href="{% url 'cart' %}" class="btn btn-dark btn-sm" style="border-radius:0;">View Cart</a>
+        <button type="button" class="btn btn-outline-dark btn-sm" style="border-radius:0;" data-bs-dismiss="toast">Continue Shopping</button>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('.add-to-cart-form');
+    const toastEl = document.getElementById('cartToast');
+    const toast = new bootstrap.Toast(toastEl, { delay: 5000, autohide: true });
+
+    const toastImage = document.getElementById('toastProductImage');
+    const toastName = document.getElementById('toastProductName');
+
+    forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const csrfToken = form.querySelector('[name=csrfmiddlewaretoken]').value;
+            const productIdInput = form.querySelector('[name=productId]');
+            if (!productIdInput) return;
+
+            const productId = productIdInput.value;
+            const quantityInput = form.querySelector('[name=quantity]');
+            const quantity = quantityInput ? quantityInput.value : 1;
+            const sizeSelect = form.querySelector('#productSize');
+            const sizeValue = sizeSelect ? sizeSelect.value : '';
+
+            fetch("{% url 'add_to_cart' %}", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": csrfToken,
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams({
+                    productId: productId,
+                    quantity: quantity,
+                    size: sizeValue
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success){
+                    const productImg = document.querySelector('.main-product-image')?.src || '';
+                    const productName = document.querySelector('h2')?.textContent || '';
+
+                    toastImage.src = productImg;
+                    toastName.textContent = productName;
+
+                    toast.show();
+                } else {
+                    console.error(data.error);
+                }
+            })
+            .catch(err => console.error(err));
+        });
+    });
+});
+</script>
+
+<style>
+.toast-body {
+    font-family: 'Poppins', sans-serif;
+}
+.toast strong {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+}
+.btn, .btn-outline-dark, .toast, .toast-body {
+    border-radius: 0 !important; /* Remove all radius */
+}
+</style>
+
+{% endblock %}

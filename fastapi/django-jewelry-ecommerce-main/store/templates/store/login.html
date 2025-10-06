@@ -1,0 +1,53 @@
+{% extends "store/base.html" %}
+{% block no_footer %}true{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 450px;">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-warning" style="border-radius:0;">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <!-- Tabs for Login/Register -->
+    <ul class="nav nav-tabs mb-3" id="authTab" role="tablist">
+      <li class="nav-item w-50" role="presentation">
+        <button class="nav-link active w-100" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab" style="border-radius:0;">Login</button>
+      </li>
+      <li class="nav-item w-50" role="presentation">
+        <button class="nav-link w-100" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button" role="tab" style="border-radius:0;">Register</button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- Login Form -->
+      <div class="tab-pane fade show active" id="login" role="tabpanel">
+        <form method="POST">
+          {% csrf_token %}
+          <input type="text" name="username" placeholder="Username" class="form-control mb-2" required style="border-radius:0;">
+          <input type="password" name="password" placeholder="Password" class="form-control mb-2" required style="border-radius:0;">
+          <button type="submit" class="btn btn-dark w-100 mb-2" style="border-radius:0;">Login</button>
+        </form>
+      </div>
+
+      <!-- Register Form -->
+      <div class="tab-pane fade" id="register" role="tabpanel">
+        <form method="POST" action="{% url 'register' %}">
+          {% csrf_token %}
+          <input type="text" name="username" placeholder="Username" class="form-control mb-2" required style="border-radius:0;">
+          <input type="email" name="email" placeholder="Email" class="form-control mb-2" required style="border-radius:0;">
+          <input type="password" name="password1" placeholder="Password" class="form-control mb-2" required style="border-radius:0;">
+          <input type="password" name="password2" placeholder="Confirm Password" class="form-control mb-2" required style="border-radius:0;">
+          <button type="submit" class="btn btn-success w-100 mb-2" style="border-radius:0;">Register</button>
+        </form>
+      </div>
+    </div>
+</div>
+
+<style>
+/* Ensure all inputs and buttons have no border-radius */
+.form-control, .btn, .nav-link, .alert {
+    border-radius: 0 !important;
+}
+</style>
+{% endblock %}

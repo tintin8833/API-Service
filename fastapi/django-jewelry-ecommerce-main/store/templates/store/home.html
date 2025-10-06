@@ -1,0 +1,166 @@
+{% extends "store/base.html" %}
+{% block no_footer %}true{% endblock %}
+
+{% load static %}
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600&display=swap" rel="stylesheet">
+
+<!-- Smooth scrolling -->
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+/* SHOP NOW button hover like category buttons */
+.shop-now-btn {
+    color: white;
+    background-color: transparent;
+    border: 2px solid white;
+    font-family: 'Red Hat Mono', monospace;
+    padding: 10px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none; /* Remove underline */
+    transition: all 0.2s ease; /* Faster transition */
+}
+
+.shop-now-btn:hover {
+    background-color: #222529;
+    color: white;
+    border-color: #222529;
+    text-decoration: none; /* Ensure no underline on hover */
+}
+
+.shop-now-btn i {
+    transition: transform 0.2s ease; /* Faster arrow movement */
+}
+
+.shop-now-btn:hover i {
+    transform: translateX(5px);
+}
+
+/* Category buttons fill slower on hover */
+.btn-outline-dark {
+    border-radius: 0 !important;
+    transition: all 0.2s ease; /* match SHOP NOW button speed */
+}
+
+.btn-outline-dark:hover {
+    background-color: #222529;
+    color: white;
+    border-color: #222529;
+}
+
+* {
+    border-radius: 0 !important;
+}
+
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section" style="margin-top: 0px; height: calc(100vh - 50px); position: relative; overflow: hidden;">
+    <img src="/media/products/aespa-korean-5120x2880-20357.jpg" alt="Hero Image" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: -1;">
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.2); z-index: 0;"></div>
+    <div class="container text-center" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1;">
+        <h1 class="display-4" style="font-family: 'Syne', sans-serif; font-weight: 600; color: white;">SHADOWS OF SILVER</h1>
+        <a href="#categories" class="shop-now-btn btn-lg mt-3">
+            SHOP NOW <i class="bi bi-arrow-right" style="margin-left: 8px;"></i>
+        </a>
+    </div>
+</div>
+
+<!-- Featured Categories -->
+<div id="categories" class="container mb-5">
+    <h2 class="text-center mb-4" style="font-family: 'Syne', sans-serif; padding-top: 40px;">Explore by Category</h2>
+    <div class="row g-4">
+        {% for category in categories %}
+        <div class="col-md-3 text-center">
+            <div class="card h-100" style="border: none; overflow: hidden; transition: transform 0.3s;">
+                <img src="{{ category.image }}" class="card-img-top" alt="{{ category.name }}" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="card-body" style="font-family: 'Syne', sans-serif;">
+                    <h5 class="card-title">{{ category.name }}</h5>
+                    {% if category.name == "Earrings" %}
+                        <a href="{% url 'earrings' %}" class="btn btn-outline-dark btn-sm">See More</a>
+                    {% elif category.name == "Bracelets" %}
+                        <a href="{% url 'bracelets' %}" class="btn btn-outline-dark btn-sm">See More</a>
+                    {% elif category.name == "Rings" %}
+                        <a href="{% url 'rings' %}" class="btn btn-outline-dark btn-sm">See More</a>
+                    {% elif category.name == "Necklaces" %}
+                        <a href="{% url 'necklaces' %}" class="btn btn-outline-dark btn-sm">See More</a>
+                    {% else %}
+                        <a href="#" class="btn btn-outline-dark btn-sm">See More</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="bg-light text-center p-5 rounded mb-5">
+    <h2 class="fw-bold" style="font-family: 'Syne', sans-serif;">Join Our Newsletter</h2>
+    <p class="mb-4" style="font-family: 'Poppins', sans-serif;">Stay updated with our latest jewelry collections and exclusive offers.</p>
+    <form class="row justify-content-center g-2">
+        <div class="col-md-4">
+            <input type="email" class="form-control" placeholder="Enter your email" required style="font-family: 'Poppins', sans-serif;">
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-dark" type="submit" style="font-family: 'Poppins', sans-serif;">Subscribe</button>
+        </div>
+    </form>
+</div>
+
+<!-- ✅ Footer -->
+<footer class="bg-dark text-white pt-5 pb-3" style="width: 100%; margin: 0;">
+    <div class="row align-items-start mx-0"> <!-- remove container, use mx-0 to remove side margins -->
+
+        <!-- Footer Logo (Left) -->
+        <div class="col-md-3 mb-3 px-5">
+            <a href="{% url 'home' %}">
+                <img src="/media/products/Haera_white.png" alt="HAERA Logo" style="height:140px;">
+            </a>
+        </div>
+
+        <!-- Section 1: Get to Know Us -->
+        <div class="col-md-3 mb-3 px-5">
+            <h6 class="fw-bold">GET TO KNOW US</h6>
+            <ul class="list-unstyled">
+                <li><a href="#" class="text-white text-decoration-none">About Haera</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Gallery</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Blog</a></li>
+            </ul>
+        </div>
+
+        <!-- Section 2: Categories -->
+        <div class="col-md-3 mb-3 px-5">
+            <h6 class="fw-bold">CATEGORIES</h6>
+            <ul class="list-unstyled">
+                <li><a href="#" class="text-white text-decoration-none">Earrings</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Bracelets</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Rings</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Necklaces</a></li>
+            </ul>
+        </div>
+
+        <!-- Section 3: Let Us Help You -->
+        <div class="col-md-3 mb-3 px-5">
+            <h6 class="fw-bold">LET US HELP YOU</h6>
+            <ul class="list-unstyled">
+                <li><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Terms of Service</a></li>
+                <li><a href="#" class="text-white text-decoration-none">Feedback</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="text-start mt-4 px-5" style="font-size:14px;">
+        &copy; {{ now|date:"Y" }} HAERA. All rights reserved.
+    </div>
+</footer>
+
+
+{% endblock %}

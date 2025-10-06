@@ -1,0 +1,109 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+<div class="container my-5">
+
+    {% if query %}
+        <h3 class="mb-4" style="font-family:'Syne',sans-serif;">
+            Search Results for "<span class="text-primary">{{ query }}</span>"
+        </h3>
+    {% endif %}
+
+    {% if results %}
+        <div class="row g-4 justify-content-center">
+            {% for product in results %}
+            <div class="col-md-4 col-sm-6">
+                <!-- Product Card -->
+                <div class="card border-0 text-center product-card">
+                    <!-- Image clickable -->
+                    <a href="{% url 'product_detail' product.id %}" class="text-decoration-none text-dark">
+                        <div class="ratio ratio-1x1 border border-dark">
+                            <img src="{{ product.image.url }}" class="img-fluid"
+                                style="object-fit: cover;" alt="{{ product.name }}">
+                        </div>
+                    </a>
+                    
+                    <!-- Category Label -->
+                    <span class="category-label">{{ product.category }}</span>
+
+                    <!-- Name and Price clickable -->
+                    <a href="{% url 'product_detail' product.id %}" class="text-decoration-none text-dark">
+                        <h5 class="mt-1 mb-1" style="font-family:'Syne',sans-serif;">{{ product.name }}</h5>
+                    </a>
+                    <p class="mb-2" style="font-family:'Poppins',sans-serif;">₱{{ product.price }}</p>
+                    
+                    <!-- View Details Button -->
+                    <a href="{% url 'product_detail' product.id %}" class="btn add-cart-btn">View Details</a>
+
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        {% if query %}
+            <p class="text-center" style="font-family:'Poppins',sans-serif;">
+                No products found for "<strong>{{ query }}</strong>".
+            </p>
+        {% else %}
+            <p class="text-center" style="font-family:'Poppins',sans-serif;">
+                Start typing to search products.
+            </p>
+        {% endif %}
+    {% endif %}
+
+</div>
+
+<style>
+.product-card {
+    border-radius: 0 !important;
+    cursor: pointer;
+    position: relative;
+}
+.product-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+.ratio {
+    border-radius: 0 !important;
+    border-width: 2px;
+}
+
+/* Category label */
+.category-label {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+    background-color: #222529;
+    padding: 2px 6px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    border-radius: 0 !important;
+}
+
+.add-cart-btn {
+    display: block;
+    width: 100%;
+    font-family: 'Syne', sans-serif;
+    border: 1px solid #222529;
+    border-radius: 0 !important;
+    margin: 0;
+    padding: 8px 0;
+    transition: all 0.3s;
+    text-align: center;
+    cursor: pointer;
+}
+.add-cart-btn:hover {
+    background-color: #222529;
+    color: white;
+    border-color: #222529;
+}
+h3, h5 {
+    font-family: 'Syne', sans-serif;
+}
+p {
+    font-family: 'Poppins', sans-serif;
+}
+</style>
+{% endblock %}

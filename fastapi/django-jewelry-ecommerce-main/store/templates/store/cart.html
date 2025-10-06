@@ -1,0 +1,139 @@
+{% extends "store/base.html" %}
+{% block no_footer %}true{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4" style="font-family: 'Syne', sans-serif;">Your Shopping Cart</h1>
+
+    {% if cart_items %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>
+    <div class="d-flex flex-column">
+        <div class="d-flex align-items-center gap-2">
+            {% if item.image_url %}
+                <img src="{{ item.image_url }}" alt="{{ item.name }}" 
+                     style="width:50px; height:50px; object-fit:cover; border:1px solid #000;">
+            {% else %}
+                <div style="width:50px; height:50px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; border:1px solid #000;">
+                    N/A
+                </div>
+            {% endif %}
+            <span>{{ item.name }}</span>
+        </div>
+        {% if item.size %}
+        <small class="text-muted">Size: {{ item.size }}</small> <!-- <-- show size -->
+        {% endif %}
+    </div>
+</td>
+
+                    <td>₱{{ item.price|floatformat:2 }}</td>
+                    <td>
+                        <input type="number" class="form-control" min="1"
+       value="{{ item.quantity }}"
+       onchange="updateQuantity('{{ item.id }}', '{{ item.size|default_if_none:'' }}', this.value)"
+       style="width:80px; border-radius:0;">
+
+                    </td>
+                    <td>₱{{ item.total|floatformat:2 }}</td>
+                    <td>
+    <button class="btn btn-danger btn-sm"
+            onclick="removeFromCart('{{ item.id }}', '{{ item.size|default_if_none:'' }}')"
+            style="border-radius:0;">
+        Remove
+    </button>
+</td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <h3 style="font-family: 'Poppins', sans-serif;">Total: ₱{{ total_price|floatformat:2 }}</h3>
+        <div class="d-flex gap-2">
+            <a href="{% url 'checkout' %}" class="btn btn-dark" style="border-radius:0;">Proceed to Checkout</a>
+            <a href="{% url 'home' %}" class="btn btn-outline-dark" style="border-radius:0;">Continue Shopping</a>
+        </div>
+    </div>
+    {% else %}
+    <p>Your cart is empty.</p>
+    <a href="{% url 'home' %}" class="btn btn-dark" style="border-radius:0; background-color:#222529; color:#fff; border:1px solid #000;">Continue Shopping</a>
+    {% endif %}
+</div>
+
+<script>
+function updateQuantity(productId, size="", quantity) {
+    fetch("{% url 'update_cart' %}", {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: `productId=${productId}&size=${size}&quantity=${quantity}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        } else {
+            alert(data.error || 'Failed to update quantity.');
+        }
+    });
+}
+
+
+function removeFromCart(productId, size="") {
+    fetch("{% url 'remove_from_cart' %}", {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: `productId=${productId}&size=${size}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        } else {
+            alert(data.error || 'Failed to remove item from cart.');
+        }
+    });
+}
+</script>
+
+<style>
+.table th, .table td {
+    vertical-align: middle !important;
+    font-family: 'Poppins', sans-serif;
+}
+
+h1 { font-family: 'Syne', sans-serif; }
+h3 { font-family: 'Poppins', sans-serif; }
+
+.btn, .btn-outline-dark, .btn-danger, .btn-dark {
+    border-radius: 0 !important;
+    transition: all 0.3s ease;
+}
+
+input.form-control {
+    border-radius: 0 !important;
+    transition: all 0.3s ease;
+}
+</style>
+
+{% endblock %}

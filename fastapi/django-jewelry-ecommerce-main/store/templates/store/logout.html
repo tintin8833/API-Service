@@ -1,0 +1,13 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+<div class="container text-center mt-5" style="max-width: 500px;">
+    <h2 style="font-family: 'Poppins', sans-serif;">Logout</h2>
+    <p style="font-family: 'Poppins', sans-serif;">Are you sure you want to logout?</p>
+    
+    <div class="d-flex justify-content-center gap-2 mt-3">
+        <a href="{% url 'logout' %}" class="btn btn-dark px-4" style="border-radius:0; transition: all 0.3s;">Yes, Logout</a>
+        <a href="{% url 'home' %}" class="btn btn-outline-dark px-4" style="border-radius:0; transition: all 0.3s;">Cancel</a>
+    </div>
+</div>
+{% endblock %}
